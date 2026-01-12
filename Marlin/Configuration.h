@@ -1725,7 +1725,7 @@
 
 // The size of the printable area
 #define X_BED_SIZE 746
-#define Y_BED_SIZE 800
+#define Y_BED_SIZE 940
 
 // Travel limits (linear=mm, rotational=°) after homing, corresponding to endstop positions.
 #define X_MIN_POS -X_BED_SIZE/2
