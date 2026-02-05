@@ -71,6 +71,9 @@ void menu_cancelobject();
 void menu_motion();
 void menu_temperature();
 void menu_configuration();
+#if ENABLED(POLARGRAPH)
+  void menu_polargraph();
+#endif
 
 #if HAS_POWER_MONITOR
   void menu_power_monitor();
@@ -325,6 +328,9 @@ void menu_main() {
     #endif
 
     SUBMENU(MSG_MOTION, menu_motion);
+    #if ENABLED(POLARGRAPH)
+      SUBMENU_F(F("Polargraph"), menu_polargraph);
+    #endif
   }
 
   #if ENABLED(ADVANCED_PAUSE_FEATURE) && (!HAS_ENCODER_WHEEL || ENABLED(DISABLE_ENCODER))

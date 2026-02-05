@@ -1106,6 +1106,11 @@ private:
     static void M605();
   #endif
 
+  #if ENABLED(POLARGRAPH)
+    static void M651();
+    static void M652();
+  #endif
+
   #if IS_KINEMATIC
     static void M665();
     static void M665_report(const bool forReplay=true);

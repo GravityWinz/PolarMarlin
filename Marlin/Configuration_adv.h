@@ -3728,7 +3728,9 @@
  *
  * Execute certain G-code commands immediately after power-on.
  */
-//#define STARTUP_COMMANDS "M17 Z"
+#define STARTUP_COMMANDS \
+  "M810 M280 P" STRINGIFY(PEN_SERVO_INDEX) " S" STRINGIFY(PEN_UP_ANGLE) "\n" \
+  "M811 M280 P" STRINGIFY(PEN_SERVO_INDEX) " S" STRINGIFY(PEN_DOWN_ANGLE)
 
 /**
  * G-code Macros
@@ -3736,9 +3738,9 @@
  * Add G-codes M810-M819 to define and run G-code macros.
  * Macros are not saved to EEPROM.
  */
-//#define GCODE_MACROS
+#define GCODE_MACROS
 #if ENABLED(GCODE_MACROS)
-  #define GCODE_MACROS_SLOTS       5  // Up to 10 may be used
+  #define GCODE_MACROS_SLOTS       2  // M810: pen up, M811: pen down
   #define GCODE_MACROS_SLOT_SIZE  50  // Maximum length of a single macro
 #endif
 

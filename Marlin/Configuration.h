@@ -912,6 +912,10 @@
 #if ENABLED(POLARGRAPH)
   #define POLARGRAPH_MAX_BELT_LEN  882 // (mm) Belt length at full extension. Override with M665 H.
   #define DEFAULT_SEGMENTS_PER_SECOND 5   // Move segmentation based on duration
+  #define PEN_SERVO_INDEX 0               // Servo index for pen lift
+  #define PEN_UP_ANGLE 120                // Servo angle for pen up
+  #define PEN_DOWN_ANGLE 130              // Servo angle for pen down
+  #define PEN_MOVE_MS 3000                // Pen move duration (ms)
 #endif
 
 // @section delta
@@ -2836,7 +2840,8 @@
 // MKS MINI12864 with graphic controller and SD support
 // https://reprap.org/wiki/MKS_MINI_12864
 //
-//#define MKS_MINI_12864
+// MKS Mini12864 (non‑V3)
+// #define MKS_MINI_12864
 
 //
 // MKS MINI12864 V3 is an alias for FYSETC_MINI_12864_2_1. Type A/B. NeoPixel RGB Backlight.
