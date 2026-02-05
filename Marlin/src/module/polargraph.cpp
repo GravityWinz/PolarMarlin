@@ -41,6 +41,9 @@
 float segments_per_second, polargraph_max_belt_len;
 xy_pos_t draw_area_min, draw_area_max;
 
+int16_t pen_up_angle = PEN_UP_ANGLE;
+int16_t pen_down_angle = PEN_DOWN_ANGLE;
+
 void inverse_kinematics(const xyz_pos_t &raw) {
   const float x1 = raw.x - draw_area_min.x, x2 = draw_area_max.x - raw.x, y = raw.y - draw_area_max.y;
   delta.set(HYPOT(x1, y), HYPOT(x2, y) OPTARG(HAS_Z_AXIS, raw.z));

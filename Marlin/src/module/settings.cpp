@@ -336,6 +336,8 @@ typedef struct SettingsDataStruct {
     #elif ENABLED(POLARGRAPH)
       xy_pos_t draw_area_min, draw_area_max;            // M665 L R T B
       float polargraph_max_belt_len;                    // M665 H
+      int16_t pen_up_angle;                             // Polargraph pen up angle
+      int16_t pen_down_angle;                           // Polargraph pen down angle
     #endif
 
   #endif
@@ -1058,6 +1060,8 @@ void MarlinSettings::postprocess() {
         EEPROM_WRITE(draw_area_min);             // 2 floats
         EEPROM_WRITE(draw_area_max);             // 2 floats
         EEPROM_WRITE(polargraph_max_belt_len);   // 1 float
+        EEPROM_WRITE(pen_up_angle);              // 1 int16
+        EEPROM_WRITE(pen_down_angle);            // 1 int16
       #endif
     }
     #endif
@@ -2073,6 +2077,8 @@ void MarlinSettings::postprocess() {
           EEPROM_READ(draw_area_min);             // 2 floats
           EEPROM_READ(draw_area_max);             // 2 floats
           EEPROM_READ(polargraph_max_belt_len);   // 1 float
+        EEPROM_READ(pen_up_angle);              // 1 int16
+        EEPROM_READ(pen_down_angle);            // 1 int16
         #endif
       }
       #endif
@@ -3175,6 +3181,8 @@ void MarlinSettings::reset() {
       draw_area_min.set(X_MIN_POS, Y_MIN_POS);
       draw_area_max.set(X_MAX_POS, Y_MAX_POS);
       polargraph_max_belt_len = POLARGRAPH_MAX_BELT_LEN;
+      pen_up_angle = PEN_UP_ANGLE;
+      pen_down_angle = PEN_DOWN_ANGLE;
     #endif
   #endif
 

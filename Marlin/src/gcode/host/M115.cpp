@@ -32,6 +32,10 @@
   #include "../../feature/caselight.h"
 #endif
 
+#if ENABLED(POLARGRAPH)
+  #include "../../module/polargraph.h"
+#endif
+
 #if !defined(MACHINE_UUID) && ENABLED(HAS_STM32_UID)
   #include "../../libs/hex_print.h"
 #endif
@@ -76,6 +80,10 @@ void GcodeSuite::M115() {
       MACHINE_UUID
     #endif
   );
+
+  #if ENABLED(POLARGRAPH)
+    SERIAL_ECHOPGM(" PEN_UP:", pen_up_angle, " PEN_DOWN:", pen_down_angle);
+  #endif
 
   #if !defined(MACHINE_UUID) && ENABLED(HAS_STM32_UID)
     /**

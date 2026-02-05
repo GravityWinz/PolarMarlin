@@ -31,13 +31,14 @@
 
 #include "../gcode.h"
 #include "../../module/servo.h"
+#include "../../module/polargraph.h"
 
 static inline void pen_move(const int angle) {
   if (!WITHIN(PEN_SERVO_INDEX, 0, NUM_SERVOS - 1)) return;
   servo[PEN_SERVO_INDEX].move(angle);
 }
 
-void GcodeSuite::M651() { pen_move(PEN_UP_ANGLE); }
-void GcodeSuite::M652() { pen_move(PEN_DOWN_ANGLE); }
+void GcodeSuite::M651() { pen_move(pen_up_angle); }
+void GcodeSuite::M652() { pen_move(pen_down_angle); }
 
 #endif // POLARGRAPH && HAS_SERVOS

@@ -30,17 +30,17 @@
 
 #include "menu_item.h"
 #include "../../gcode/queue.h"
+#include "../../module/polargraph.h"
+#include "../../module/servo.h"
 
 void lcd_move_axis(const AxisEnum axis);
 void _menu_move_distance(const AxisEnum axis, const screenFunc_t func, const int8_t eindex=active_extruder);
 
-static void pen_up() {
-  queue.enqueue_one_now(F("M280 P" STRINGIFY(PEN_SERVO_INDEX) " S" STRINGIFY(PEN_UP_ANGLE) " T" STRINGIFY(PEN_MOVE_MS)));
-}
+static void pen_up()   { queue.enqueue_one_now(F("M651")); }
+static void pen_down() { queue.enqueue_one_now(F("M652")); }
 
-static void pen_down() {
-  queue.enqueue_one_now(F("M280 P" STRINGIFY(PEN_SERVO_INDEX) " S" STRINGIFY(PEN_DOWN_ANGLE) " T" STRINGIFY(PEN_MOVE_MS)));
-}
+static void preview_pen_up()   { if (WITHIN(PEN_SERVO_INDEX, 0, NUM_SERVOS - 1)) servo[PEN_SERVO_INDEX].move(pen_up_angle); }
+static void preview_pen_down() { if (WITHIN(PEN_SERVO_INDEX, 0, NUM_SERVOS - 1)) servo[PEN_SERVO_INDEX].move(pen_down_angle); }
 
 void menu_polargraph() {
   START_MENU();
@@ -56,6 +56,11 @@ void menu_polargraph() {
 
   ACTION_ITEM_F(F("Pen Up"), pen_up);
   ACTION_ITEM_F(F("Pen Down"), pen_down);
+
+  EDIT_ITEM_FAST_F(int3, F("Set Pen Up"), &pen_up_angle, 0, 255, preview_pen_up, true);
+  EDIT_ITEM_FAST_F(int3, F("Set Pen Down"), &pen_down_angle, 0, 255, preview_pen_down, true);
+
+  GCODES_ITEM_F(F("Save Config"), F("M500"));
 
   END_MENU();
 }

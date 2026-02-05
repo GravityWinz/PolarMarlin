@@ -31,5 +31,7 @@
 extern float segments_per_second;
 extern xy_pos_t draw_area_min, draw_area_max;
 extern float polargraph_max_belt_len;
+extern int16_t pen_up_angle;
+extern int16_t pen_down_angle;
 
 void inverse_kinematics(const xyz_pos_t &raw);
