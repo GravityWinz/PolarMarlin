@@ -338,6 +338,7 @@ typedef struct SettingsDataStruct {
       float polargraph_max_belt_len;                    // M665 H
       int16_t pen_up_angle;                             // Polargraph pen up angle
       int16_t pen_down_angle;                           // Polargraph pen down angle
+      int16_t pen_move_ms;                              // Polargraph pen move ms
     #endif
 
   #endif
@@ -1062,6 +1063,7 @@ void MarlinSettings::postprocess() {
         EEPROM_WRITE(polargraph_max_belt_len);   // 1 float
         EEPROM_WRITE(pen_up_angle);              // 1 int16
         EEPROM_WRITE(pen_down_angle);            // 1 int16
+        EEPROM_WRITE(pen_move_ms);               // 1 int16
       #endif
     }
     #endif
@@ -2079,6 +2081,7 @@ void MarlinSettings::postprocess() {
           EEPROM_READ(polargraph_max_belt_len);   // 1 float
         EEPROM_READ(pen_up_angle);              // 1 int16
         EEPROM_READ(pen_down_angle);            // 1 int16
+        EEPROM_READ(pen_move_ms);               // 1 int16
         #endif
       }
       #endif
@@ -3183,6 +3186,7 @@ void MarlinSettings::reset() {
       polargraph_max_belt_len = POLARGRAPH_MAX_BELT_LEN;
       pen_up_angle = PEN_UP_ANGLE;
       pen_down_angle = PEN_DOWN_ANGLE;
+      pen_move_ms = PEN_MOVE_MS;
     #endif
   #endif
 

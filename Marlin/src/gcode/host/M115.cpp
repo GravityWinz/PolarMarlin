@@ -82,7 +82,7 @@ void GcodeSuite::M115() {
   );
 
   #if ENABLED(POLARGRAPH)
-    SERIAL_ECHOPGM(" PEN_UP:", pen_up_angle, " PEN_DOWN:", pen_down_angle);
+    SERIAL_ECHOPGM(" PEN_UP:", pen_up_angle, " PEN_DOWN:", pen_down_angle, " PEN_MS:", pen_move_ms);
   #endif
 
   #if !defined(MACHINE_UUID) && ENABLED(HAS_STM32_UID)

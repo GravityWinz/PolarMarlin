@@ -41,6 +41,7 @@ static void pen_down() { queue.enqueue_one_now(F("M652")); }
 
 static void preview_pen_up()   { if (WITHIN(PEN_SERVO_INDEX, 0, NUM_SERVOS - 1)) servo[PEN_SERVO_INDEX].move(pen_up_angle); }
 static void preview_pen_down() { if (WITHIN(PEN_SERVO_INDEX, 0, NUM_SERVOS - 1)) servo[PEN_SERVO_INDEX].move(pen_down_angle); }
+static void preview_pen_move_ms() { /* value only; no preview */ }
 
 void menu_polargraph() {
   START_MENU();
@@ -59,6 +60,7 @@ void menu_polargraph() {
 
   EDIT_ITEM_FAST_F(int3, F("Set Pen Up"), &pen_up_angle, 0, 255, preview_pen_up, true);
   EDIT_ITEM_FAST_F(int3, F("Set Pen Down"), &pen_down_angle, 0, 255, preview_pen_down, true);
+  EDIT_ITEM_FAST_F(int3, F("Set Pen Move MS"), &pen_move_ms, 0, 10000, preview_pen_move_ms, true);
 
   GCODES_ITEM_F(F("Save Config"), F("M500"));
 

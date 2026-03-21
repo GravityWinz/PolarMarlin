@@ -43,6 +43,7 @@ xy_pos_t draw_area_min, draw_area_max;
 
 int16_t pen_up_angle = PEN_UP_ANGLE;
 int16_t pen_down_angle = PEN_DOWN_ANGLE;
+int16_t pen_move_ms = PEN_MOVE_MS;
 
 void inverse_kinematics(const xyz_pos_t &raw) {
   const float x1 = raw.x - draw_area_min.x, x2 = draw_area_max.x - raw.x, y = raw.y - draw_area_max.y;
